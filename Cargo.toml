@@ -5,11 +5,12 @@ members = [
     "crates/sec_execution",
     "crates/sec_cli",
     "crates/sec_ast",
-    "crates/sec_ai"
+    "crates/sec_ai",
+    "crates/sec_mcp_server",
 ]
 exclude = [
     "agent",
     "sec_solana",
-    "programs/smart_vault"
+    "programs/smart_vault",
 ]
 resolver = "2"

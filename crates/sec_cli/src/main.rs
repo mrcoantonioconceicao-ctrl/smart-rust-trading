@@ -1,9 +1,9 @@
 use std::io::{self, Write};
 
-mod tui;
-mod sec_stream;
-mod sec_indicators;
 mod sec_engine;
+mod sec_indicators;
+mod sec_stream;
+mod tui;
 use sec_engine::NolanEngine;
 
 fn main() {
@@ -52,7 +52,9 @@ fn main() {
                 }
             }
             "2" => {
-                println!("[2] A iniciar Nolan Engine orientada a eventos (WebSocket + Indicadores)...");
+                println!(
+                    "[2] A iniciar Nolan Engine orientada a eventos (WebSocket + Indicadores)..."
+                );
                 let mut engine = NolanEngine::new("BTCUSDT");
                 engine.run_live_loop();
             }

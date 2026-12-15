@@ -14,7 +14,10 @@ struct BinanceTicker {
 }
 
 fn fetch_binance_price(symbol: &str) -> Option<f64> {
-    let url = format!("https://testnet.binance.vision/api/v3/ticker/price?symbol={}", symbol);
+    let url = format!(
+        "https://testnet.binance.vision/api/v3/ticker/price?symbol={}",
+        symbol
+    );
     if let Ok(resp) = ureq::get(&url).call() {
         if let Ok(ticker) = resp.into_json::<BinanceTicker>() {
             return ticker.price.parse::<f64>().ok();
@@ -26,7 +29,7 @@ fn fetch_binance_price(symbol: &str) -> Option<f64> {
 pub fn render_retro_dashboard() {
     let mut fallback_btc = 73830.41;
     let mut fallback_eth = 2054.78;
-    
+
     // Limpeza profunda inicial do terminal
     print!("\x1b[2J\x1b[H");
     io::stdout().flush().unwrap();
@@ -52,21 +55,39 @@ pub fn render_retro_dashboard() {
         println!("╔══════════════════════════════════════════════════════════════╗");
         println!("║ 🛡️ NOLAN TERMINAL v3.3.0 [LIVE BINANCE TESTNET]              ║");
         println!("╠══════════════════════════════╦═══════════════════════════════╣");
-        println!("║ BTC: ${:<17.2}  ║ ETH: ${:<17.2}   ║", btc_price, eth_price);
-        println!("║ Alloc: {:<5.1}%               ║ Alloc: {:<5.1}%                ║", risk.current_exposure_btc, risk.current_exposure_eth);
+        println!(
+            "║ BTC: ${:<17.2}  ║ ETH: ${:<17.2}   ║",
+            btc_price, eth_price
+        );
+        println!(
+            "║ Alloc: {:<5.1}%               ║ Alloc: {:<5.1}%                ║",
+            risk.current_exposure_btc, risk.current_exposure_eth
+        );
         println!("╠══════════════════════════════╩═══════════════════════════════╣");
         println!("║ 💰 CAIXA & COFRE DE LUCROS                                   ║");
         println!("║ Inicial: $50.00              │ Taxas: -$2.30                 ║");
-        println!("║ Cofre: ${:<19.2}  │ PnL: +${:<13.2} USD  ║", vault_secured, pnl);
+        println!(
+            "║ Cofre: ${:<19.2}  │ PnL: +${:<13.2} USD  ║",
+            vault_secured, pnl
+        );
         println!("╠══════════════════════════════════════════════════════════════╣");
         println!("║ ⚡ RISCO & LATÊNCIA                                          ║");
-        println!("║ Status: {:<19} │ Latência: {:<11}ms   ║", risk.risk_status, risk.api_latency_ms);
-        println!("║ Drawdown: {:<5.2}%             │ Alavancagem: 1.0x             ║", risk.max_drawdown);
+        println!(
+            "║ Status: {:<19} │ Latência: {:<11}ms   ║",
+            risk.risk_status, risk.api_latency_ms
+        );
+        println!(
+            "║ Drawdown: {:<5.2}%             │ Alavancagem: 1.0x             ║",
+            risk.max_drawdown
+        );
         println!("╠══════════════════════════════════════════════════════════════╣");
         println!("║ 📋 LOGS AO VIVO (AUTOPILOT & AST)                            ║");
         println!("║ > [sec_live] Binance Testnet sincronizado                    ║");
         println!("║ > [sec_vault] Lucro transferido para o cofre                 ║");
-        println!("║ > [autopilot] Ciclo #{:<2} concluído - Preços ao vivo         ║", counter + 1);
+        println!(
+            "║ > [autopilot] Ciclo #{:<2} concluído - Preços ao vivo         ║",
+            counter + 1
+        );
         println!("╚══════════════════════════════════════════════════════════════╝");
         print!(" [ Frame {}/25 — Pressione Ctrl+C para sair ]", counter + 1);
         io::stdout().flush().unwrap();
