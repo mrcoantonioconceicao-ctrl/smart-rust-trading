@@ -13,15 +13,22 @@ impl BinanceStreamClient {
     }
 
     // Simula ou conecta ao fluxo WebSocket de alta frequência da Testnet
-    pub fn connect_and_listen<F>(&self, mut callback: F) 
+    pub fn connect_and_listen<F>(&self, mut callback: F)
     where
         F: FnMut(f64, f64), // Recebe (Preço, Volume) em tempo real por evento
     {
-        println!("[sec_stream] A subscrever o canal WebSocket para {}...", self.symbol);
-        
+        println!(
+            "[sec_stream] A subscrever o canal WebSocket para {}...",
+            self.symbol
+        );
+
         // Simulação de fluxo contínuo de eventos orientados a WebSocket (substituindo o polling de 10s)
-        let base_price = if self.symbol.contains("BTC") { 70500.0 } else { 2000.0 };
-        
+        let base_price = if self.symbol.contains("BTC") {
+            70500.0
+        } else {
+            2000.0
+        };
+
         for i in 0..10 {
             let jitter = (i as f64 * 1.5).sin() * 12.0;
             let current_price = base_price + jitter;

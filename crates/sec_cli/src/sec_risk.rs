@@ -11,7 +11,11 @@ impl RiskMetrics {
         // Simulação baseada no ciclo atual para telemetria em tempo real
         let drawdown = if counter % 7 == 0 { -0.15 } else { -0.02 };
         let latency = 45 + (counter as u64 * 3) % 120;
-        let status = if latency > 120 { "⚠️ LATÊNCIA ELEVADA" } else { "🟢 RISCO CONTROLADO" };
+        let status = if latency > 120 {
+            "⚠️ LATÊNCIA ELEVADA"
+        } else {
+            "🟢 RISCO CONTROLADO"
+        };
 
         Self {
             max_drawdown: drawdown,
