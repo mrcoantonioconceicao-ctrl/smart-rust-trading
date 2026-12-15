@@ -9,7 +9,7 @@ pub struct RiskMetrics {
 impl RiskMetrics {
     pub fn evaluate(counter: usize) -> Self {
         // Simulação baseada no ciclo atual para telemetria em tempo real
-        let drawdown = if counter % 7 == 0 { -0.15 } else { -0.02 };
+        let drawdown = if counter.is_multiple_of(7) { -0.15 } else { -0.02 };
         let latency = 45 + (counter as u64 * 3) % 120;
         let status = if latency > 120 {
             "⚠️ LATÊNCIA ELEVADA"
