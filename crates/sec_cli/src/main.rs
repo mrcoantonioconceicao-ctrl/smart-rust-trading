@@ -55,7 +55,7 @@ fn main() {
                 println!(
                     "[2] A iniciar Nolan Engine orientada a eventos (WebSocket + Indicadores)..."
                 );
-                let mut engine = NolanEngine::new("BTCUSDT");
+                let engine = NolanEngine::new("BTCUSDT");
                 engine.run_live_loop();
             }
             "3" => {
