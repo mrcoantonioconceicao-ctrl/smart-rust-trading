@@ -142,8 +142,7 @@ pub fn render_retro_dashboard() {
         print!(" [ Frame {}/25 - Pressione Ctrl+C para sair ]", counter + 1);
         io::stdout().flush().unwrap();
 
-        if btc_opt.is_some() && eth_opt.is_some() {
-        }
+        if btc_opt.is_some() && eth_opt.is_some() {}
 
         thread::sleep(Duration::from_secs(2));
     }
